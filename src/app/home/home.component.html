@@ -1,0 +1,28 @@
+<!-- ✅ Top Navbar -->
+<header class="top-nav">
+    <img src="assets/logo.png" alt="Company Logo" class="logo" />
+    <span class="title">{{title}}</span>
+  
+    <!-- ✅ Top Menu -->
+    <nav class="top-menu">
+      <a routerLink="/dashboard" routerLinkActive="active">Home</a>
+      <a routerLink="/fruits" routerLinkActive="active">Fruits</a>
+      <a routerLink="/" routerLinkActive="active">Logout</a>
+    </nav>
+  </header>
+  
+  <!-- ✅ Page Layout -->
+  <div class="layout">
+    <!-- Side Menu (optional) -->
+    <nav class="side-menu">
+      <a routerLink="/dashboard" routerLinkActive="active">Home</a>
+      <a routerLink="/fruits" routerLinkActive="active">Fruits</a>
+      <a routerLink="/" routerLinkActive="active">Logout</a>
+    </nav>
+  
+    <!-- Main Content -->
+    <main class="main-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+  

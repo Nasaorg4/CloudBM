@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Glitter Shapes on Hover</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f4f6f9;
+      font-family: Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 100px auto;
+      background: #fff;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.1);
+      position: relative;
+      text-align: center;
+    }
+
+    .congrats {
+      display: inline-block;
+      background-color: #d0ffd0;
+      color: #2e7d32;
+      font-size: 24px;
+      font-weight: bold;
+      padding: 10px 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+      cursor: pointer;
+      position: relative;
+      z-index: 10;
+    }
+
+    .particle {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.95;
+      animation: fly 2.5s ease-out forwards;
+    }
+
+    @keyframes fly {
+      0% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--x), var(--y)) scale(0.5) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Welcome to Entire on Hire Development</h1>
+    <p>Hi,</p>
+
+    <div class="congrats" id="congratsBtn">🎉 Congratulations!</div>
+
+    <p>We are pleased to receive your application.</p>
+    <p>We are processing your application. You will hear from us soon.</p>
+  </div>
+
+  <script>
+    const button = document.getElementById('congratsBtn');
+
+    button.addEventListener('mouseenter', () => {
+      for (let i = 0; i < 120; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+
+        // Random color
+        const colors = ['#ff4081', '#2196f3', '#ffc107', '#4caf50', '#9c27b0', '#00bcd4', '#ff5722'];
+        const color = colors[Math.floor(Math.random() * colors.length)];
+
+        // Random shape: square, circle, rectangle, triangle
+        const shapeType = Math.floor(Math.random() * 4); // 0 = square, 1 = circle, 2 = rect, 3 = triangle
+
+        if (shapeType === 0) {
+          // Square
+          const size = Math.random() * 10 + 6;
+          particle.style.width = size + 'px';
+          particle.style.height = size + 'px';
+          particle.style.background = color;
+        } else if (shapeType === 1) {
+          // Circle
+          const size = Math.random() * 10 + 6;
+          particle.style.width = size + 'px';
+          particle.style.height = size + 'px';
+          particle.style.background = color;
+          particle.style.borderRadius = '50%';
+        } else if (shapeType === 2) {
+          // Rectangle
+          const w = Math.random() * 15 + 8;
+          const h = Math.random() * 6 + 4;
+          particle.style.width = w + 'px';
+          particle.style.height = h + 'px';
+          particle.style.background = color;
+        } else {
+          // Triangle
+          const size = Math.floor(Math.random() * 12 + 8);
+          particle.style.width = '0';
+          particle.style.height = '0';
+          particle.style.borderLeft = `${size / 2}px solid transparent`;
+          particle.style.borderRight = `${size / 2}px solid transparent`;
+          particle.style.borderBottom = `${size}px solid ${color}`;
+          particle.style.background = 'none';
+        }
+
+        // Start position: center of screen
+        const xStart = window.innerWidth / 2;
+        const yStart = window.innerHeight / 2;
+
+        particle.style.left = xStart + 'px';
+        particle.style.top = yStart + 'px';
+
+        // Random direction
+        const angle = Math.random() * 2 * Math.PI;
+        const radius = Math.random() * 500 + 100;
+        const x = Math.cos(angle) * radius + 'px';
+        const y = Math.sin(angle) * radius + 'px';
+
+        particle.style.setProperty('--x', x);
+        particle.style.setProperty('--y', y);
+        particle.style.zIndex = 999;
+        particle.style.position = 'fixed';
+
+        document.body.appendChild(particle);
+
+        setTimeout(() => {
+          particle.remove();
+        }, 2500);
+      }
+    });
+  </script>
+
+</body>
+</html>
